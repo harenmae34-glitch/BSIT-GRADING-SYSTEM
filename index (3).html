@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Grade System</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/*px Global */
+bopxdy {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  background: #2c5364 ; /* Dark background */
+  color: #fff;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(90deg, #010127, #162447);
+  padding: 20px 40px;
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.7);
+  border-bottom: 2px solid #7ebde9;
+  border-radius: 0 0 15px 15px;
+}
+
+.header img {
+  height: 60px;
+}
+
+.title {
+  text-align: center;
+  flex-grow: 1;
+}
+
+.title h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #42a5f5;
+  text-shadow: 1px 1px 2px #000;
+}
+
+.title h2 {
+  margin: 5px 0 0;
+  font-size: 16px;
+  font-weight: 400;
+  color: #a5c3e1;
+}
+
+/* Dashboard Cards */
+.dashboard {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: 1100px;
+  margin: 30px auto;
+  gap: 20px;
+}
+
+.card {
+  flex: 1;
+  min-width: 150px;
+  background: rgba(255,255,255,0.05); /* Glass effect */
+  padding: 25px 20px;
+  border-radius: 15px;
+  color: #fff;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+  border: 1px solid rgba(66,165,245,0.3);
+  transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 35px rgba(66,165,245,0.7);
+  background: rgba(66,165,245,0.1);
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #42a5f5;
+}
+
+.card p {
+  margin-top: 10px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 1px 1px 2px #000;
+}
+
+/* Table Card */
+.table-card {
+  max-width: 1100px;
+  margin: 20px auto 50px auto;
+  background: rgba(255,255,255,0.05);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 6px 25px rgba(0,0,0,0.5);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(66,165,245,0.3);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background: #1f4068;
+  color: #fff;
+  font-weight: 600;
+  padding: 14px;
+  text-align: center;
+  border-bottom: 2px solid #42a5f5;
+}
+
+td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #2e2e4d;
+  transition: background 0.3s;
+}
+
+tr:nth-child(even) {
+  background: rgba(66,165,245,0.05);
+}
+
+tr:hover {
+  background: rgba(66,165,245,0.15);
+}
+
+/* Input Fields */
+input {
+  width: 80%;
+  padding: 6px 8px;
+  border: 1px solid #42a5f5;
+  border-radius: 8px;
+  text-align: center;
+  background: rgba(66,165,245,0.05);
+  color:  background: rgba(66,165,245,0.05);
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: #42a5f5;
+  box-shadow: 0 0 8px rgba(66,165,245,0.8);
+}
+
+/* Final Grade */
+.final-grade {
+  font-weight: 700;
+  color: #42a5f5;
+}
+
+/* Button */
+button {
+  background: #42a5f5;
+  color: #0b132b;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 20px auto;
+  display: block;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: #1f4068;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* Footer */
+footer {
+  background: #1f4068;
+  color: #fff;
+  text-align: center;
+  padding: 18px 0;
+  font-weight: 500;
+  box-shadow: 0 -4px 15px rgba(0,0,0,0.5);
+  border-top: 2px solid #42a5f5;
+  border-radius: 15px 15px 0 0;
+}
+
+/* Responsive */
+@media(max-width: 768px){
+  .header {
+    flex-direction: column;
+    text-align: center;
+  }
+  .header img {
+    margin: 10px 0;
+  }
+  .dashboard {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSVtkbce6iwzQHscr2_kF--q7aMqITwEa5PYM9ynyL6nthaalGkea6URM&s=10" alt="Left Logo">
+  <div class="title">
+    <h1>Passi City College</h1>
+    <h2>School of Information and Communication Technology</h2>
+  </div>
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREOH5CVgaIX-x2EgRynQ_ik8PTv9mvAelqvPyGAL4eIQpiluzW0rPxaQ&s=10" alt="Right Logo">
+</div>
+
+<!-- Dashboard Cards -->
+<div class="dashboard">
+  <div class="card">
+    <h3>Quiz</h3>
+    <p>20%</p>
+  </div>
+  <div class="card">
+    <h3>Laboratory</h3>
+    <p>30%</p>
+  </div>
+  <div class="card">
+    <h3>Assignment</h3>
+    <p>10%</p>
+  </div>
+  <div class="card">
+    <h3>Attendance</h3>
+    <p>10%</p>
+  </div>
+  <div class="card">
+    <h3>Major Exam</h3>
+    <p>30%</p>
+  </div>
+</div>
+
+<!-- Student Table -->
+<div class="container">
+  <button onclick="addRow()">+ Add Student</button>
+  <div class="table-card">
+    <form id="gradeForm">
+      <table id="gradeTable">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Quiz</th>
+            <th>Lab</th>
+            <th>Assignment</th>
+            <th>Attendance</th>
+            <th>Major Exam</th>
+            <th>Final Grade</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <button type="button" onclick="saveData()">Save Grades</button>
+<button type="button" onclick="clearAll()">Clear All Students</button
+    </form>
+  </div>
+</div>
+<script>
+function addRow(student = {}) {
+  const table = document.querySelector("#gradeTable tbody");
+  const row = table.insertRow();
+  row.innerHTML = `
+    <td><input type="text" placeholder="Student Name" value="${student.name || ''}" oninput="saveData()"></td>
+    <td><input type="number" value="${student.quiz || ''}" oninput="calculate(this)"></td>
+    <td><input type="number" value="${student.lab || ''}" oninput="calculate(this)"></td>
+    <td><input type="number" value="${student.assignment || ''}" oninput="calculate(this)"></td>
+    <td><input type="number" value="${student.attendance || ''}" oninput="calculate(this)"></td>
+    <td><input type="number" value="${student.exam || ''}" oninput="calculate(this)"></td>
+    <td class="final-grade">${student.finalGrade || '0'}</td>
+    <td><button type="button" onclick="deleteRow(this)">Delete</button></td>
+  `;
+  if (student.finalGrade) {
+    row.querySelector(".final-grade").textContent = student.finalGrade;
+  }
+}
+
+function calculate(input) {
+  const row = input.parentElement.parentElement;
+  const inputs = row.querySelectorAll("input[type='number']");
+  const values = Array.from(inputs).map(i => parseFloat(i.value) || 0);
+  const grade = (values[0]*0.20) + (values[1]*0.30) + (values[2]*0.10) + (values[3]*0.10) + (values[4]*0.30);
+  row.querySelector(".final-grade").textContent = grade.toFixed(2);
+  saveData();
+}
+
+function deleteRow(button) {
+  const row = button.parentElement.parentElement;
+  row.remove();
+  saveData();
+}
+
+function saveData() {
+  const rows = document.querySelectorAll("#gradeTable tbody tr");
+  const students = [];
+
+  rows.forEach(row => {
+    const inputs = row.querySelectorAll("input");
+    const student = {
+      name: inputs[0].value,
+      quiz: inputs[1].value,
+      lab: inputs[2].value,
+      assignment: inputs[3].value,
+      attendance: inputs[4].value,
+      exam: inputs[5].value,
+      finalGrade: row.querySelector(".final-grade").textContent
+    };
+    students.push(student);
+  });
+
+  localStorage.setItem("students", JSON.stringify(students));
+}
+
+function loadData() {
+  const saved = localStorage.getItem("students");
+  if (saved) {
+    const students = JSON.parse(saved);
+    students.forEach(student => addRow(student));
+  }
+}
+
+// Load data when page opens
+window.onload = loadData;
+function clearAll() {
+  // Remove all rows from the table
+  const tableBody = document.querySelector("#gradeTable tbody");
+  tableBody.innerHTML = "";
+
+  // Clear localStorage
+  localStorage.removeItem("students");
+
+  alert("All student records have been cleared!");
+}
+
+</script>
+
+</body>
+</html>
